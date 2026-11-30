@@ -1,5 +1,9 @@
 # Historique des changements
 
+## 2026-11-30
+
+- **En-têtes de sécurité du site** (étape 56, point 4 de l'état des lieux sécurité du 29/11, accord de François du 30/11 ; même étape dans le dépôt `liste-recolte`). Nouveau fichier `_headers` (Cloudflare Pages l'envoie avec chaque fichier du site, pas avec les réponses de `functions/`) : Content-Security-Policy (scripts, styles, polices et images de ce site seulement, plus la clé web reprise du site du Cumul et les images `data:` et `blob:` faites sur l'appareil ; appels réseau vers la base Firebase, la connexion Google et le site du Cumul seulement ; aucun cadre, aucun objet ; `'unsafe-inline'` gardé car tout le code est écrit dans la page), interdiction d'afficher le site dans un cadre d'un autre site, HTTPS imposé, caméra, micro et position refusés, `Cross-Origin-Opener-Policy`. Aucun changement d'écran ni de code de l'appli, `CACHE` inchangé. Nouveau `tests/entetes-env.cjs` : `node -r ./tests/entetes-env.cjs tests/<test>.cjs` fait tourner n'importe quel test avec ces en-têtes et échoue au moindre refus du navigateur.
+
 ## 2026-11-27
 
 - **Réglages : plus de clavier à l'ouverture** (demande de François du 27/11). En ouvrant les Réglages (téléphone : « F » → Réglages), le champ « Nom affiché en haut » prenait le focus et le clavier sortait. Le titre « Réglages » prend désormais le focus (`tabindex="-1" autofocus`, sans contour) : aucun champ n'est pris d'office, téléphone et ordinateur, classique et pixel art. `CACHE` `aurore-task-v29`. Nouveau test `tests/reglages-clavier.cjs`. **Non vérifié** : de vrais téléphones.

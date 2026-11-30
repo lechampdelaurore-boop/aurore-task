@@ -14,6 +14,15 @@ Les listes de tâches partagées de la ferme, sur le téléphone et l'ordinateur
 
 **Connexion** : les mêmes comptes que le Cumul (`francois`, `aurore`, `martin`). On se connecte une fois par appareil.
 
+## En-têtes de sécurité
+
+Le fichier `_headers` (étape 56, 30/11/2026) dit à Cloudflare Pages quels en-têtes de sécurité envoyer avec chaque fichier du site. `Content-Security-Policy` dit au navigateur de ne charger scripts, styles, polices et images que depuis ce site (plus la clé web reprise du site du Cumul), et de ne parler qu'à la base Firebase, à la connexion Google et au site du Cumul : un script glissé dans la page ne pourrait ni charger du code d'ailleurs, ni envoyer le jeton de connexion ailleurs par un appel réseau. Les autres empêchent d'afficher le site dans le cadre d'un autre site, imposent HTTPS et refusent caméra, micro et position.
+
+- Un nouvel appel vers un autre site doit être ajouté à `connect-src` dans `_headers`, sinon le navigateur le refuse. Une ferme qui reprend sa clé web ailleurs (`CLE_SOURCE`) change aussi `script-src` et `connect-src`.
+- Une autre ferme garde sa base Firebase sans rien changer si son adresse finit par `firebasedatabase.app` ou `firebaseio.com`.
+- Vérifier : `node -r ./tests/entetes-env.cjs tests/<test>.cjs` (aussi avec `APPARENCE=pixel`) fait tourner un test avec ces en-têtes et échoue au moindre refus du navigateur.
+- Les réponses de `functions/` (rappel, agenda) ne reçoivent pas ces en-têtes.
+
 ## Fichiers
 
 | Fichier | Rôle |
@@ -22,6 +31,7 @@ Les listes de tâches partagées de la ferme, sur le téléphone et l'ordinateur
 | `config.js` | Adresse de la base Firebase (commune avec le Cumul). |
 | `cle-web.js` | Clé web de Firebase, collée par la ferme (jamais par un agent). Vide ici : la page et le programme du rappel reprennent celle du site du Cumul (`https://liste-recolte.pages.dev/cle-web.js`, même base). |
 | `sw.js` | Mode hors ligne. |
+| `_headers` | En-têtes de sécurité envoyés par Cloudflare Pages (voir « En-têtes de sécurité » plus bas). |
 | `manifest.webmanifest`, `icons/`, `favicon.ico` | Installation sur l'écran d'accueil, icône de l'onglet et des favoris. Un nouveau logo prend de nouveaux noms de fichiers (sinon Chrome garde l'ancien) ; `tests/icones.cjs` le vérifie. |
 | `polices/` | Polices de la charte et du pixel art (licence OFL, voir `polices/LISEZMOI.md`). |
 | `apparence/` | Images de l'apparence pixel art (fonds, cadre des cartes, logo, vignettes) et leur provenance (`apparence/LISEZMOI.md`). |

@@ -1,0 +1,15 @@
+# En-têtes de sécurité envoyés par Cloudflare Pages avec chaque fichier du site (pas avec les réponses de functions/).
+# Explication et façon de les modifier : README.md, section « En-têtes de sécurité » ; vérifiés par tests/entetes-env.cjs.
+# Content-Security-Policy : la page ne charge des scripts, styles, polices et images que depuis ce site (plus les images
+# data: et blob: faites sur l'appareil, et la clé web reprise du site du Cumul), et ne parle qu'à la base Firebase et à la
+# connexion Google. Une autre ferme dont la base n'est ni en *.firebasedatabase.app ni en *.firebaseio.com ajoute son
+# adresse à connect-src ; si elle reprend sa clé web ailleurs (CLE_SOURCE), elle change aussi script-src et connect-src.
+# 'unsafe-inline' reste nécessaire : tout le code est écrit dans index.html (pas de fichier à part).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://liste-recolte.pages.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://liste-recolte.pages.dev https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
